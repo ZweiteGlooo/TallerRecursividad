@@ -30,4 +30,15 @@ class Functions {
   def sumaNat(x: Int, y: Int): Int = {
     if (x == 0) y else suc(sumaNat(pred(x), y))
   }
+
+  def dif(x: Int, y: Int): Int = {
+    if(x<y) 0
+    else sumaNat(x,dif(x,pred(y)))
+  }
+
+  def prod(x: Int, y: Int): Int = {
+    if (x==0 || y==0)0
+    else if (y==1) x
+    else sumaNat(x, prod(x, pred(y)))
+  }
 }
